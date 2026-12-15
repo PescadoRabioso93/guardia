@@ -1,5 +1,5 @@
 // Cambia con cada versión de index.html: así el celular baja la nueva cuando hay señal.
-const CACHE='guardia-6eb22ee6a8';
+const CACHE='guardia-ca0e87d3ed';
 const ARCHIVOS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('guardia-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
